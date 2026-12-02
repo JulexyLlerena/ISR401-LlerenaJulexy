@@ -1,6 +1,21 @@
-# ISR-401 · EV-PRAC-01 — Transcripción fiel (caso FRÍOVAC)
+# ISR-401: Repositorio personal
 
 Repositorio personal de Llerena Abril Angelina Julexy.
+
+## Contenido
+
+| Carpeta | Actividad | Descripción |
+|---|---|---|
+| [`GA-EXP-02`](GA-EXP-02) | GA-SUM-02 (EXP-1): Evaluación de pares de exposición | Informes de evaluación de los equipos BCCH, CES y FNR |
+| [`EV-PRAC-01`](EV-PRAC-01) | EV-PRAC-01: Transcripción fiel (caso FRÍOVAC) | Guía-rúbrica con la transcripción fiel de la prueba escrita a mano |
+| [`FORM-TL-01`](FORM-TL-01) | FORM-TL-01 | Taller de identificación y clasificación de tipos de requisitos |
+| [`TA-IND-01`](TA-IND-01) | TA-IND-01 | Actividad individual sobre tipos de requisitos |
+
+## GA-EXP-02: Evaluación de pares de exposición
+
+Informes individuales de evaluación de las exposiciones de GA-SUM-02 (EXP-1): un informe por cada equipo observado (BCCH, CES y FNR). El detalle, las notas y la compilación están en [`GA-EXP-02/README.md`](GA-EXP-02/README.md).
+
+## EV-PRAC-01: Transcripción fiel (caso FRÍOVAC)
 
 `EV-PRAC-01/main.tex` es la guía-rúbrica del docente con la transcripción fiel de la prueba escrita a mano el 18 de noviembre de 2026, debajo de cada tarea respondida (T1 y T2). Las fotografías de las hojas están en `EV-PRAC-01/evidencias/` (`hoja-01.jpg` a `hoja-04.jpg`) y se incluyen en el anexo del PDF. El documento se elaboró y compiló en Overleaf.
 
@@ -9,12 +24,15 @@ Repositorio personal de Llerena Abril Angelina Julexy.
 ```
 ISR401-LlerenaJulexy/
 ├── README.md
-└── EV-PRAC-01/
-    ├── main.tex          archivo principal
-    ├── referencias.bib   referencias de la guía (natbib, estilo unsrtnat)
-    ├── main.pdf          PDF compilado
-    ├── figuras/          logoband.png (logo de la portada)
-    └── evidencias/       hoja-01.jpg, hoja-02.jpg, hoja-03.jpg, hoja-04.jpg
+├── GA-EXP-02/            informes de evaluación de pares (BCCH, CES, FNR)
+├── EV-PRAC-01/
+│   ├── main.tex          archivo principal
+│   ├── referencias.bib   referencias de la guía (natbib, estilo unsrtnat)
+│   ├── main.pdf          PDF compilado
+│   ├── figuras/          logoband.png (logo de la portada)
+│   └── evidencias/       hoja-01.jpg, hoja-02.jpg, hoja-03.jpg, hoja-04.jpg
+├── FORM-TL-01/
+└── TA-IND-01/
 ```
 
 ## Cómo compilar en Overleaf
