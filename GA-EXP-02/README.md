@@ -45,12 +45,42 @@ Niveles: 4 excelente, 3 bueno, 2 aceptable, 1 insuficiente, 0 ausente o no obser
 
 ## Compilar los informes
 
-Los informes usan pdfLaTeX. Para generar un PDF:
+Los informes usan pdfLaTeX. Cada uno es un archivo `main.tex` independiente que no necesita imágenes ni bibliografía, por lo que basta con compilar ese archivo. Los PDF ya compilados están en el repositorio.
+
+### Compilar en Overleaf
+
+Configuración que debe tener el proyecto:
+
+| Opción de Overleaf (Menú) | Valor |
+|---|---|
+| Compiler | pdfLaTeX |
+| Main document | main.tex |
+| TeX Live version | 2024 o la más reciente |
+
+No se necesita instalar nada: los paquetes que usan los informes (inputenc, fontenc, babel, mathptmx, geometry, array, tabularx, amsmath y titlesec) vienen incluidos en Overleaf.
+
+#### Pasos
+
+Repetir para cada equipo (BCCH, CES y FNR):
+
+1. En Overleaf: **New Project → Blank Project**.
+2. Abrir el `main.tex` del proyecto y reemplazar su contenido por el `main.tex` de la carpeta del equipo (por ejemplo, `GA-EXP-02/BCCH/main.tex`). También se puede usar **Upload** y subir ese archivo.
+3. Abrir **Menú** (arriba a la izquierda) y comprobar que **Compiler** sea `pdfLaTeX` y **Main document** sea `main.tex`.
+4. Pulsar **Recompilar**.
+5. Descargar el PDF con **Download PDF** y guardarlo como `main.pdf` en la carpeta del equipo.
+
+#### Si algo falla
+
+- **Error con XeLaTeX o LuaLaTeX:** cambiar Compiler a `pdfLaTeX` en el Menú.
+- **Tildes o ñ con caracteres raros:** comprobar que el archivo esté en UTF-8 (Overleaf lo usa por defecto).
+- **El informe pasa de 2 páginas:** la guía pide de 1 a 2 páginas; revisar que el `.tex` sea la versión final.
+
+### Compilar en una computadora (alternativa)
+
+Con TeX Live o MiKTeX instalado:
 
 ```bash
 git clone https://github.com/JulexyLlerena/ISR401-LlerenaJulexy.git
 cd ISR401-LlerenaJulexy/GA-EXP-02/BCCH   # o CES, o FNR
 pdflatex main.tex
 ```
-
-También se puede subir `main.tex` a Overleaf y compilar con pdfLaTeX. Los PDF ya compilados están en el repositorio.
