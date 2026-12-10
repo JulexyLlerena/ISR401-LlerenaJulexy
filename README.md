@@ -10,6 +10,11 @@ Repositorio personal de Llerena Abril Angelina Julexy.
 | [`EV-PRAC-01`](EV-PRAC-01) | EV-PRAC-01: Transcripción fiel (caso FRÍOVAC) | Guía-rúbrica con la transcripción fiel de la prueba escrita a mano |
 | [`FORM-TL-01`](FORM-TL-01) | FORM-TL-01 | Taller de identificación y clasificación de tipos de requisitos |
 | [`TA-IND-01`](TA-IND-01) | TA-IND-01 | Actividad individual sobre tipos de requisitos |
+| [`EV-PRAC-02`](EV-PRAC-02) | EV-PRAC-02: Transcripción fiel (caso «El Progreso») | Enunciado de la Parte P con la transcripción fiel de la prueba escrita a mano |
+
+## EV-PRAC-02: Transcripción fiel (caso «El Progreso»)
+
+`EV-PRAC-02/main.tex` es la transcripción de EV-PRAC-02 — SUM (evaluación parcial de las unidades I y II) la prueba escrita a mano el 9 de diciembre de 2026, debajo de cada tarea respondida: T1 clasificación, T2 MoSCoW, T3 votación ponderada y T4 conflictos y negociación. Las fotografías de las hojas están en `EV-PRAC-02/evidencias/` (`hoja-01.jpg` a `hoja-05.jpg`) y el PDF compilado es `EV-PRAC-02/main.pdf`. El detalle y la compilación están en [`EV-PRAC-02/README.md`](EV-PRAC-02/README.md).
 
 ## GA-EXP-02: Evaluación de pares de exposición
 
@@ -24,6 +29,7 @@ Informes individuales de evaluación de las exposiciones de GA-SUM-02 (EXP-1): u
 ```
 ISR401-LlerenaJulexy/
 ├── README.md
+├── EV-PRAC-02/           transcripción fiel de la prueba escrita a mano (ver EV-PRAC-02/README.md)
 ├── GA-EXP-02/            informes de evaluación de pares (BCCH, CES, FNR)
 ├── EV-PRAC-01/
 │   ├── main.tex          archivo principal
