@@ -1,0 +1,284 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage[margin=2.2cm,top=2.6cm,bottom=2.4cm]{geometry}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{lastpage}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+
+\definecolor{uteqverde}{HTML}{0E7B3E}
+\definecolor{uteqocre}{HTML}{B07F10}
+\definecolor{filagris}{HTML}{EFEFEF}
+\definecolor{tintamano}{HTML}{1F3A93}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.25}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small UTEQ · Ingeniería de Requerimientos (ISR-401)}
+\rhead{\small EV-PRAC-02 · Parte P · Paralelo A}
+\lfoot{\small Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\rfoot{\small Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Encabezado de tablas del enunciado
+\newcommand{\cth}[1]{\textcolor{white}{\textbf{#1}}}
+
+% Etiqueta que separa lo escrito por la estudiante
+\newcommand{\respuesta}{%
+  \par\vspace{4pt}\noindent
+  {\color{tintamano}\rule{\linewidth}{0.6pt}}\par\nopagebreak
+  {\small\color{tintamano}\textbf{Transcripción}}\par\nopagebreak\vspace{2pt}}
+\newcommand{\finrespuesta}{\par\noindent{\color{tintamano}\rule{\linewidth}{0.6pt}}\par\vspace{6pt}}
+\newcommand{\nombrehoja}{Nombre: Llerena Abril Angelina Julexy}
+
+\begin{document}
+
+\begin{center}
+  \includegraphics[width=0.85\linewidth]{figuras/logo-uteq.png}
+\end{center}
+
+\begin{center}
+  {\large Facultad de Ciencias de la Computación · Carrera de Software}\\[6pt]
+  {\LARGE\bfseries\color{uteqverde} EV-PRAC-02 --- SUM}\\[4pt]
+  Evaluación parcial de las unidades I y II · Parte P: prueba práctica escrita · Paralelo A
+\end{center}
+
+\vspace{2pt}
+\noindent{\color{uteqocre}\rule{\linewidth}{1.2pt}}
+
+\vspace{6pt}
+\noindent
+\begin{tabular}{@{}>{\columncolor{white}\raggedright\arraybackslash}p{3.4cm}p{11.6cm}@{}}
+\rowcolor{uteqverde}\cth{Campo} & \cth{Detalle}\\
+Estudiante & Llerena Abril Angelina Julexy\\[8pt]
+\rowcolor{filagris}Paralelo y fecha & A · miércoles 9 de diciembre de 2026\\
+Duración & 1 hora 45 minutos, individual, a mano, con documentos cerrados, sin teléfono ni computadora\\
+\rowcolor{filagris}Resultado de aprendizaje & Aplica técnicas de elicitación y análisis de requisitos para identificar, clasificar y modelar requisitos.\\
+\end{tabular}
+
+\vspace{8pt}
+\begin{tcolorbox}[colback=uteqocre!8,colframe=uteqocre,title={\textbf{Antes de empezar}},fonttitle=\small,boxrule=0.6pt,arc=3pt]
+Escriba sus apellidos y nombres en cada hoja y numérelas (1 de n). Responda las tareas en orden y con su número (T1 a T4). Puede usar una calculadora simple. Toda justificación debe apoyarse en los datos de este caso; una justificación que serviría para cualquier sistema no se acepta. Al terminar, fotografíe cada hoja en presencia del docente y entregue los originales.
+\end{tcolorbox}
+
+\section*{Encabezado escrito en la hoja 1}
+
+{\color{tintamano}%
+Universidad Técnica Estatal de Quevedo\\
+Estudiante: Llerena Abril Angelina Julexy\\
+Paralelo y fecha: A. miércoles 9 de diciembre de 2026.\\
+EV-PRAC-02 - SUM\\
+1. Tareas}
+
+
+\section*{Caso: recolección de leche de la Asociación de Ganaderos «El Progreso» (Quevedo)}
+
+Caso ficticio con fines académicos. La Asociación de Ganaderos «El Progreso» recoge cada mañana la leche de sus socios en cuatro rutas rurales del cantón Quevedo. Hoy los recolectores anotan las entregas en un cuaderno, el técnico de calidad mide la acidez en el centro de acopio y el contador calcula a mano el pago quincenal. Se construirá un sistema que registre las entregas en la ruta, controle la calidad y apoye la liquidación. Las partes interesadas expresaron en entrevistas los enunciados de la Tabla 1 y las posiciones de la Tabla 2.
+
+\begin{center}
+Tabla 1: Enunciados recogidos durante la elicitación.\\[4pt]
+\begin{tabular}{@{}>{\columncolor{white}}p{1.1cm}p{13.8cm}@{}}
+\rowcolor{uteqverde}\cth{ID} & \cth{Enunciado}\\
+R01 & El recolector registra cada entrega de leche con el código del socio, los litros y la hora, en una tableta, durante la ruta.\\
+\rowcolor{filagris}R02 & La leche cuya acidez está fuera del rango que fija la norma técnica sanitaria no se recibe y se registra como rechazada.\\
+R03 & El registro de una entrega se completa en menos de 30 segundos en el 95\,\% de los casos, con cuatro recolectores trabajando a la vez.\\
+\rowcolor{filagris}R04 & El sistema obtiene los datos de los socios del sistema contable que la asociación ya usa, a través del servicio web que ese sistema ofrece.\\
+R05 & Un recolector nuevo registra su primera entrega en menos de 2 minutos, usando solo la ayuda en pantalla.\\
+\rowcolor{filagris}R06 & Los datos de pagos y las cuentas bancarias de los socios se almacenan cifrados y solo los consulta el contador, conforme a la Ley Orgánica de Protección de Datos Personales.\\
+R07 & La tableta sigue registrando entregas sin señal celular durante toda la ruta, de hasta 6 horas, y sincroniza los datos al volver al centro de acopio.\\
+\rowcolor{filagris}R08 & El sistema se desarrolla como aplicación web y se instala en el servidor que ya tiene la asociación.\\
+R09 & La primera versión debe estar en producción antes del 30 de abril de 2027, con un presupuesto máximo de 10\,000 USD.\\
+\rowcolor{filagris}R10 & Actualmente las entregas se anotan en un cuaderno por ruta y el pago quincenal se calcula a mano.\\
+R11 & El contador obtiene la liquidación quincenal de cada socio: litros entregados por el precio vigente, menos los descuentos.\\
+\rowcolor{filagris}R12 & El sistema avisa al gerente cuando un socio entrega un 30\,\% menos que su promedio de las últimas cuatro semanas.\\
+R13 & Los socios consultan desde una aplicación móvil nativa (Android e iOS) sus entregas y el valor de su próximo pago.\\
+\end{tabular}
+\end{center}
+
+\begin{center}
+Tabla 2: Partes interesadas, peso de su voto y posición expresada.\\[4pt]
+\begin{tabular}{@{}>{\columncolor{white}}p{3.2cm}p{1cm}p{11.3cm}@{}}
+\rowcolor{uteqverde}\cth{Parte interesada} & \cth{Peso} & \cth{Posición expresada en la entrevista}\\
+Gerente de la asociación (G) & 0,4 & «Los socios llaman todos los días a preguntar cuánto se les va a pagar; quiero la aplicación móvil (R13) en esta versión. Sin la liquidación quincenal (R11) no pagamos a tiempo. Cada ruta recoge unas 60 entregas.»\\
+\rowcolor{filagris}Recolector de ruta (R) & 0,3 & «En temporada de lluvias recojo hasta 150 entregas por ruta; si registrar toma más de medio minuto, no termino antes de que la leche se dañe (R03). Medir la acidez en cada entrega me retrasa (R02). En la ruta casi no hay señal (R07).»\\
+Técnico de calidad (Q) & 0,2 & «R02 y R06 no se negocian: son norma sanitaria y ley. Además, cada entrega rechazada debe quedar registrada con su medición de acidez.»\\
+\rowcolor{filagris}Encargado de sistemas (S) & 0,1 & «Solo puedo mantener aplicaciones web en nuestro servidor (R08). Una aplicación nativa para dos plataformas no cabe en el plazo ni en el presupuesto (R09). Trabajar sin señal y sincronizar después (R07) es lo de mayor riesgo técnico.»\\
+\end{tabular}
+\end{center}
+
+\begin{center}
+Tabla 3: Votos de valor (1 = poco valor; 5 = valor máximo) que cada parte interesada dio en el taller de priorización.\\[4pt]
+\begin{tabular}{@{}>{\columncolor{white}}p{1.2cm}p{2.2cm}p{2.2cm}p{2.2cm}p{2.2cm}@{}}
+\rowcolor{uteqverde}\cth{ID} & \cth{G (0,4)} & \cth{R (0,3)} & \cth{Q (0,2)} & \cth{S (0,1)}\\
+R01 & 5 & 5 & 4 & 3\\
+\rowcolor{filagris}R02 & 3 & 2 & 5 & 3\\
+R03 & 3 & 5 & 2 & 4\\
+\rowcolor{filagris}R05 & 2 & 4 & 2 & 3\\
+R06 & 4 & 2 & 5 & 4\\
+\rowcolor{filagris}R07 & 4 & 5 & 3 & 1\\
+R11 & 5 & 3 & 3 & 2\\
+\rowcolor{filagris}R12 & 3 & 4 & 4 & 2\\
+R13 & 5 & 1 & 1 & 1\\
+\end{tabular}
+\end{center}
+
+\section*{1. Tareas}
+
+\textbf{T1. Clasificación (tiempo sugerido: 25 minutos).} Clasifique cada uno de los 13 enunciados de la Tabla 1 como funcional, no funcional (indique la característica de ISO/IEC 25010:2023 y, si puede, la subcaracterística), restricción, requisito de dominio, requisito de proceso o no requisito. Justifique cada clasificación en una línea.
+
+{\color{tintamano}%
+T1. clasificación\par
+\begingroup\small
+\begin{longtable}{@{}p{1cm}p{4.2cm}p{10.3cm}@{}}
+\toprule
+ID & clasificación & Justificación\\
+\midrule
+\endhead
+R01 & funcional & Es una acción del sistema con datos concretos, código del socio, litros y hora, en la tableta durante la ruta\\
+R02 & Requisito de dominio & La regla viene de la norma técnica sanitaria sobre el rango de acidez, no de una preferencia del cliente\\
+R03 & NF: Eficiencia de de-sempeño & fija un tiempo (menos de 30s en el 95\%) con 4 recolectores simultáneos.\\
+R04 & Restricción de interfaz & obliga a usar un servicio web del sistema contable que la asociación ya tiene.\\
+R05 & NF: Usabilidad (Aprendibilidad) & Mide que tan rápido aprende un recolector nuevo: menos de 2 min con solo la ayuda en pantalla\\
+R06 & NF: Seguridad (Confidencialidad) & Cifra pagos y cuentas bancarias y limita el acceso al contador, por la LOPDP.\\
+R07 & NF: Fiabilidad (disponibilidad) & Debe operar hasta 6h sin señal. la sincronización es la función que lo soporta\\
+R08 & Restricción tecnológica & fija tecnología (web) y donde se instala.\\
+R09 & Restricción del Proyecto & fija plazo del 30/04/2027 y presupuesto máximo de 10.000 USD.\\
+R10 & No requisito & Describe como trabajan hoy y no pide nada al sistema.\\
+R11 & funcional & Calcula por socio cada quincena: litros * precio vigente- descuento.\\
+R13 & funcional (con restricción de solución) & Consulta de entregas y próximo pago, pero nativa Android e iOS y ya impone la solución.\\
+R12 & funcional & Compara la entrega con el promedio de 4 semanas y avisa al gerente si baja 30\%.\\
+\bottomrule
+\end{longtable}
+\endgroup}
+
+
+\textbf{T2. MoSCoW (tiempo sugerido: 25 minutos).} Aplique MoSCoW a los enunciados que, según su T1, son requisitos del producto que se pueden priorizar. Para los que no prioriza, explique en una línea por qué. Justifique cada categoría con datos del caso (posiciones, normativa, plazo, presupuesto o dependencias entre requisitos), use las cuatro categorías y respete la capacidad: no más del 60\,\% de los requisitos priorizados puede ser Must.
+
+{\color{tintamano}%
+\nombrehoja\par
+T2. MoSCoW\par
+\begingroup\small
+\begin{longtable}{@{}p{1cm}p{2.2cm}p{12.3cm}@{}}
+\toprule
+ID & Categoría & Justificación\\
+\midrule
+\endhead
+R01 & Must & Es el núcleo del sistema y reemplaza el cuaderno. Votos 5, 5, 4, 3.\\
+R02 & Must & Norma sanitaria Q:``no se negocian''\\
+R06 & Must & Es ley (LOPDP) Q:``no se negocian''\\
+R07 & Must & R:``En la ruta casi no hay señal''. Sin R07, R01 no funciona en rutas de hasta 6 h.\\
+R11 & Must & G:``Sin la liquidación quincenal no pa-gamos tiempo'' indica.\\
+R03 & Should & R tiene hasta 150 entregas en lluvias, y a 30 s son 75 min de un solo registro.\\
+R05 & Should & Solo R le da el valor alto de 4, G y Q le dan 2, y ninguna parte interesada lo mencionó en la entrevista\\
+R12 & Could & Nadie lo pidió en las entrevistas y necesita 4 semanas de datos que ante debe producir R01.\\
+R13 & Won't & S: la nativa en dos plataformas no caben en el plazo ni el presupuesto (R09). Además depende de R11.\\
+\bottomrule
+\end{longtable}
+\endgroup
+- No prioriza porque:\par
+R04: Es restricción\par
+R08: Es restricción\par
+R09: Es restricción\par
+R10: No es requisito}
+
+
+\textbf{T3. Votación ponderada (tiempo sugerido: 25 minutos).} Con los pesos de la Tabla 2 y los votos de la Tabla 3, calcule el puntaje de cada requisito con $P = 0{,}4\,G + 0{,}3\,R + 0{,}2\,Q + 0{,}1\,S$, mostrando la operación completa. Ordene los requisitos de mayor a menor puntaje y explique al menos dos diferencias entre ese orden y su tabla MoSCoW.
+
+
+{\color{tintamano}%
+\nombrehoja\par
+T3. Votación Ponderada\par
+P = 0,4 G + 0,3 R + 0,2 Q + 0,1 S\par
+\begingroup\small
+\begin{longtable}{@{}p{1cm}p{12.6cm}p{1.9cm}@{}}
+\toprule
+ID & Operación completa & P\\
+\midrule
+\endhead
+R01 & 0,4(5)+0,3(5)+0,2(4)+0,1(3)= 2,0+1,5+0,8+0,3 & 4,6\\
+R02 & 0,4(3)+0,3(2)+0,2(5)+0,1(3)= 1,2+0,6+1,0+0,3 & 3,1\\
+R03 & 0,4(3)+0,3(5)+0,2(2)+0,1(4)= 1,2+1,5+0,4+0,4 & 3,5\\
+R05 & 0,4(2)+0,3(4)+0,2(2)+0,1(3)= 0,8+1,2+0,4+0,3 & 2,7\\
+R06 & 0,4(4)+0,3(2)+0,2(5)+0,1(4)= 1,6+0,6+1,0+0,4 & 3,6\\
+R07 & 0,4(4)+0,3(5)+0,2(3)+0,1(1)= 1,6+1,5+0,6+0,1 & 3,8\\
+R11 & 04(5)+0,3(3)+0,2(3)+0,1(2)= 2,0+0,9.+0,6+0,2 & 3,7\\
+R12 & 0,4(3)+0,3(4)+0,2(4)+0,1(2)= 1,2+1,2+0,8+0,2 & 3,4\\
+R13 & 0,4(5)+0,3(1)+0,2(1)+0,1(1)= 2,0+0,3+0,2+0,1 & 2,6\\
+\bottomrule
+\end{longtable}
+\endgroup
+Orden de mayor a menor:\par
+R01 (4,6), R07 (3,8), R11 (3,7), R06 (3,6), R03 (3,5), R12 (3,4), R02 (3,1), R05 (2,7), R13 (2,6).\par
+Diferencias con MoSCoW:\par
+1. R02 es Must pero quedó en séptimo con 3,1. R le dio 2 y bajó el puntaje, pero la norma sanitaria obliga y el voto no la anula.\par
+2. R12 (3,4) y R03 (3,5) puntúan más que R02 (3,1) pero son Could y Should. El puntaje mide el valor percibido y MoSCoW incluye norma, dependencias y capacidad.\par
+3. R13 queda último con 2,6. Aunque G, con el peso 0,4, le dio 5. Coincide con Won't, pero por plazo, presupuesto y los votos de 1 de R, Q y S.}
+
+
+\textbf{T4. Conflictos y negociación (tiempo sugerido: 25 minutos).} Identifique al menos dos conflictos del caso. Para cada uno indique los requisitos involucrados, las partes interesadas, la posición de cada una, el tipo de conflicto (de datos, de intereses, de valores, estructural o de relación) y una resolución argumentada: si es win-win, diga qué cede y qué gana cada parte; si usa otra estrategia (aclaración, priorización, compromiso o escalada), diga por qué es la adecuada. Indique cómo cambia su tabla MoSCoW con el acuerdo.
+
+Reserve los últimos 5 minutos para revisar que cada tarea tenga su número y que sus hojas estén numeradas.
+
+
+{\color{tintamano}%
+T4. Conflictos y negociación\par
+Conflicto 1: R02 vs R03. Partes: Q y R. Tipo: de intereses\par
+· Q: ``R02 y R06 no se negocian'' y cada rechazo debe quedar con su medición de acidez\par
+· R: medir la acidez en cada entrega lo retrasa, y con 150 entregas no termina antes de que la leche se dañe.\par
+
+\nombrehoja\par
+· Por qué es de intereses: los dos quieren lo mismo (leche buena entregada a tiempo), pero con necesidades distintas, cumplimiento y velocidad.\par
+· Win-win: el recolector hace una medición rápida y la digita en la tableta. El sistema valida el rango y rechaza con un toque. R03 se mide desde el código hasta la confirmación, acidez incluida.\par
+· Q cede: no exige un procedimiento largo en ruta. Gana: la norma se cumple en cada entrega y cada rechazo queda con su acidez.\par
+· R cede: acepta medir en cada entrega. Gana: no calcula a mano y rechaza en un paso.\par
+Conflicto 2: R13 vs R08 y R09. Partes: G y S. Tipo: de intereses, con límites estructurales (plazo, presupuesto, servidor).\par
+- G: ``quiero la aplicación móvil (R13) en esta versión'', porque los socios llaman todos los días.\par
+· S: ``Solo puedo mantener aplicaciones web'' y la nativa en dos plataformas no cabe en plazo ni presupuesto.\par
+· Win-win: Consulta web adaptada al celular con entregas y próximo pago.\par
+· G cede: la app nativa, que pasa a una versión futura. Gana que los socios consulten ya y bajen las llamadas.\par
+· S cede: tiene que construir ese acceso para socios. Gana que todo queda en web, en su servidor, dentro de 10.000 USD y antes del 30-abr-2027.\par
+Conflicto 3: Carga de entregas por ruta. Requisito: R03. Partes: G y R. Tipo: de datos\par
+· G: ``cada ruta recoge unas 60 entregas''.\par
+· R: ``en temporada de lluvias recojo hasta 150 entregas por ruta''.\par
+· Por qué es de datos: discrepan en la cifra, no en lo que quieren\par
+- Estrategia: aclaración. Se revisan los cuadernos por ruta (R10) para ver el promedio y el pico real, y se dimensiona para el pico de 150.\par
+· Con 60 entregas x 30s = 30 min y con 150 x 30s = 75 min, así que el diseño debe sostener el pico.\par
+· No es win-win porque no hay intereses opuestos: con el dato correcto desaparece el desacuerdo\par
+
+\nombrehoja\par
+Conflicto 4: R06 y R13. Partes: Q y G. Tipo: de datos.\par
+· R06 dice que solo el contador consulta los datos de pago y R13 hace que el socio vea su pago.\par
+· Estrategia: aclaración. R06 protege cuentas bancarias y pagos de todos los socios. Cada socio, autenticado, ve solo sus entregas y el valor de su próximo pago, nunca cuentas bancarias.\par
+Cómo cambia la tabla MoSCoW con los acuerdos\par
+\begingroup\small
+\begin{tabular}{@{}p{4.6cm}p{6.4cm}p{3.2cm}@{}}
+\toprule
+ID Antes & ID Después & Cambio\\
+\midrule
+R01, R06, R07, R11 Must & R01, R06, R07, R11 Must & Sin cambio\\
+R02 Must & R02 Must con criterio de aceptación & \\
+R03 Should & R03 Sould dimensionado para 150 entregas por ruta & \\
+R05, R12 Could & R05, R12 Could & Sin cambio\\
+R13 nativa Won't & R13 versión futura & \\
+R13: Consulta web móvil no existía & should dependiente de R11 y de la aclaración de R06 & \\
+\bottomrule
+\end{tabular}
+\endgroup}
+
+
+\end{document}
