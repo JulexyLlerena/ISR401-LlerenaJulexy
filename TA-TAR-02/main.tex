@@ -1,0 +1,161 @@
+% TA-TAR-02/main.tex
+% TA-TAR-02: Trabajo individual de priorización de requisitos con MoSCoW, Kano y votación ponderada
+% Compilacion: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+
+\documentclass[11pt,a4paper]{article}
+
+% Paquetes
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage[scaled=0.92]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{url}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{amssymb}
+\usepackage{makecell}
+\usepackage{seqsplit}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xltabular}
+\usepackage{csvsimple}
+\usepackage{multirow}
+\usepackage{pdflscape}
+\usepackage{amsmath}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+
+\setstretch{1.1}
+\setlength{\parskip}{4pt}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Encabezado y pie de página
+\pagestyle{fancy}
+\setlength{\headheight}{15pt}
+\fancyhf{}
+\lhead{UTEQ \textperiodcentered{} Ingeniería de Requerimientos (ISR-401)}
+\rhead{TA-TAR-02}
+\cfoot{\thepage}
+
+\begin{document}
+
+% Portada
+\begin{titlepage}
+	\centering
+	\setstretch{1}
+	\setlength{\parskip}{0pt}
+
+	{\large \textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\[0.3cm]
+	{\large Facultad de Ciencias de la Computación}\\
+	{\large Carrera de Software}\\[1.5cm]
+
+	{\Large \textbf{INGENIERÍA DE REQUERIMIENTOS}}\\[0.5cm]
+	{\large ISR-401}\\[1.5cm]
+
+	{\LARGE \textbf{TA-TAR-02}}\\[0.9cm]
+
+	\rule{0.85\textwidth}{0.5pt}\\[0.5cm]
+
+	{\large \textbf{Trabajo individual: priorización de requisitos con MoSCoW, Kano y votación ponderada}}\\[0.3cm]
+
+	{\normalsize Dominio asignado: Restaurante con entrega a domicilio}\\
+
+	\rule{0.85\textwidth}{0.5pt}\\[1.5cm]
+
+	\begin{flushleft}
+		\textbf{Estudiante:} Llerena Abril Angelina Julexy
+
+		\vspace{0.2cm}
+
+		\textbf{Nivel:} Cuarto\\[0.4cm]
+		\textbf{Paralelo:} A\\[0.4cm]
+		\textbf{Docente:} Gleiston Cicerón Guerrero Ulloa, PhD\\[0.4cm]
+		\textbf{Modalidad:} Individual\\[0.4cm]
+		\textbf{Fecha límite de entrega en el SGA:} Domingo 06 de diciembre de 2026, 23:59\\[0.4cm]
+		\textbf{Fecha límite de commits:} Miércoles 16 de diciembre de 2026, 23:59
+	\end{flushleft}
+
+	\vfill
+
+	{\large Quevedo -- Ecuador}\\
+	{\large 2026}
+
+\end{titlepage}
+
+\section{Introducción y dominio asignado}
+Esta sección presenta el restaurante con entrega a domicilio, las personas que participan en el servicio y hasta dónde llega el trabajo.
+
+\section{Marco conceptual}
+\subsection{Requisitos según ISO/IEC/IEEE 29148}
+Cómo se redacta un requisito y qué pide la norma para que se pueda verificar.
+
+\subsection{Priorización MoSCoW}
+Las cuatro categorías de MoSCoW y cómo se asigna cada una.
+
+\subsection{Modelo de Kano}
+Los tipos de característica del modelo y cómo se clasifican las respuestas.
+
+\subsection{Votación ponderada}
+Cómo se reparten los 100 puntos entre los requisitos y cómo se obtiene el orden.
+
+\subsection{Correlación de rangos de Spearman}
+La fórmula del coeficiente y cómo se interpreta su valor.
+
+\section{Requisitos del sistema}
+\subsection{Requisitos funcionales (RF-01 a RF-12)}
+Los 12 requisitos funcionales del sistema de pedidos y entregas.
+
+\subsection{Requisitos de calidad cuantificados (RC-01 a RC-08)}
+Los 8 requisitos de calidad, cada uno con su métrica.
+
+\section{Priorización MoSCoW}
+Categoría de cada requisito con su justificación y la comprobación de que Must no supera el 60 \% del esfuerzo.
+
+\section{Cuestionario Kano}
+\subsection{Diseño y participantes}
+Las 8 características evaluadas y las personas que respondieron.
+
+\subsection{Tabulación de respuestas}
+Conteo de respuestas por característica.
+
+\subsection{Clasificación de las 8 características}
+Categoría Kano que resulta para cada característica.
+
+\section{Votación ponderada}
+\subsection{Participantes y procedimiento}
+Quiénes votaron y cómo se hizo el reparto de puntos.
+
+\subsection{Resultados y orden resultante}
+Puntos totales por requisito y el orden que sale.
+
+\section{Comparación de los tres órdenes}
+\subsection{Coincidencias y discrepancias}
+Dónde coinciden y dónde se separan MoSCoW, Kano y la votación, con su explicación.
+
+\subsection{Correlación de Spearman entre MoSCoW y votación}
+Valor del coeficiente entre MoSCoW y la votación, y qué indica.
+
+\section{Lista priorizada final}
+\subsection{Requisitos de la primera versión}
+Los requisitos que entran en la primera versión del sistema.
+
+\subsection{Requisitos que quedan fuera y su justificación}
+Los requisitos que se dejan fuera y el motivo de cada uno.
+
+\section*{Declaración de uso de inteligencia artificial}
+\addcontentsline{toc}{section}{Declaración de uso de inteligencia artificial}
+Herramienta y versión usadas, para qué se usaron y cómo se verificó el resultado.
+
+% Referencias
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
+
+\end{document}|
