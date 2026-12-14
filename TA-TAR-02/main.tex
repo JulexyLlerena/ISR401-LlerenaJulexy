@@ -102,7 +102,27 @@ La norma ISO/IEC/IEEE 29148:2018 define el proceso y el contenido de la ingenier
 MoSCoW reparte los requisitos en cuatro categorías: \textit{Must} (sin él la versión no sirve), \textit{Should} (es importante, pero se puede operar sin él por un tiempo), \textit{Could} (es deseable) y \textit{Won't} (se acuerda dejarlo fuera de esta versión) \cite{dsdm2014}. El marco DSDM recomienda que los \textit{Must} no superen el 60\,\% del esfuerzo total, para dejar margen ante imprevistos \cite{dsdm2014}.
 
 \subsection{Modelo de Kano}
-Los tipos de característica del modelo y cómo se clasifican las respuestas.
+El modelo de Kano clasifica una característica según cómo reaccionan las personas cuando está presente y cuando falta \cite{kano1984}. Para cada una se hace una pregunta funcional (¿cómo se sentiría si el sistema la tiene?) y una disfuncional (¿cómo se sentiría si no la tiene?), con cinco respuestas posibles. La pareja de respuestas se cruza en la Tabla~\ref{tab:kano-eval} y da una categoría: \textbf{A} atractiva, \textbf{O} unidimensional, \textbf{M} obligatoria, \textbf{I} indiferente, \textbf{R} inversa o \textbf{Q} cuestionable \cite{berger1993}. Cada característica se clasifica con la categoría más frecuente entre las respuestas. Si hay empate, se adopta el orden M, O, A, I.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Tabla de evaluación Kano (adaptada de \cite{berger1993})}
+	\label{tab:kano-eval}
+	\begin{tabular}{l c c c c c}
+		\toprule
+		& \multicolumn{5}{c}{\textbf{Respuesta disfuncional}} \\
+		\cmidrule(l){2-6}
+		\textbf{Respuesta funcional} & Me gusta & Lo espero & Me da igual & Lo tolero & No me gusta \\
+		\midrule
+		Me gusta    & Q & A & A & A & O \\
+		Lo espero   & R & I & I & I & M \\
+		Me da igual & R & I & I & I & M \\
+		Lo tolero   & R & I & I & I & M \\
+		No me gusta & R & R & R & R & Q \\
+		\bottomrule
+	\end{tabular}
+\end{table}
 
 \subsection{Votación ponderada}
 Cómo se reparten los 100 puntos entre los requisitos y cómo se obtiene el orden.
