@@ -128,7 +128,12 @@ El modelo de Kano clasifica una característica según cómo reaccionan las pers
 En la votación ponderada, también llamada votación acumulativa o prueba de los 100 puntos, cada participante reparte 100 puntos entre los requisitos según su importancia, y un requisito puede recibir cero \cite{berander2005}. Se suman los puntos de todas las personas y los requisitos se ordenan de mayor a menor total. Como el reparto es fijo, quien vota debe elegir qué es más importante en lugar de marcarlo todo como prioritario.
 
 \subsection{Correlación de rangos de Spearman}
-La fórmula del coeficiente y cómo se interpreta su valor.
+El coeficiente de Spearman mide cuánto se parecen dos órdenes de los mismos elementos \cite{spearman1904}. Sin empates se calcula con
+\begin{equation}
+	\rho = 1 - \frac{6\sum_{i=1}^{n} d_i^{2}}{n\,(n^{2}-1)},
+	\label{eq:spearman}
+\end{equation}
+donde $d_i$ es la diferencia entre los rangos del requisito $i$ en los dos órdenes y $n$ es el número de requisitos. Como MoSCoW tiene solo cuatro categorías para 20 requisitos, habrá muchos empates. En ese caso cada empatado recibe el rango promedio de las posiciones que ocupa y $\rho$ se calcula como la correlación de Pearson entre los rangos. El valor va de $-1$ (órdenes opuestos) a $+1$ (órdenes iguales) y $0$ indica que no hay relación. Como convención, un valor absoluto menor que 0,3 es una relación débil, entre 0,3 y 0,7 moderada y mayor que 0,7 fuerte.
 
 \section{Requisitos del sistema}
 \subsection{Requisitos funcionales (RF-01 a RF-12)}
