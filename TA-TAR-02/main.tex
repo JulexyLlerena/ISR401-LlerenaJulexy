@@ -189,7 +189,44 @@ donde $d_i$ es la diferencia entre los rangos del requisito $i$ en los dos órde
 \endgroup
 
 \section{Priorización MoSCoW}
-Categoría de cada requisito con su justificación y la comprobación de que Must no supera el 60 \% del esfuerzo.
+Cada requisito recibió una categoría, una justificación de una línea y un esfuerzo en puntos relativos (escala 1, 2, 3, 5, 8) que asignó la autora según la dificultad de construirlo y probarlo (Tabla~\ref{tab:moscow}).
+
+\begingroup\small
+\begin{xltabular}{\textwidth}{l l c Y}
+	\caption{Categoría MoSCoW, esfuerzo y justificación de cada requisito}\label{tab:moscow}\\
+	\toprule
+	\textbf{ID} & \textbf{Categoría} & \textbf{Esf.} & \textbf{Justificación} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{ID} & \textbf{Categoría} & \textbf{Esf.} & \textbf{Justificación} \\
+	\midrule
+	\endhead
+	RF-01 & Must   & 5 & Sin el menú el cliente no puede elegir qué pedir. \\
+	RF-02 & Must   & 8 & Es la función central del negocio. \\
+	RF-03 & Must   & 5 & Sin dirección ni costo de envío no hay entrega a domicilio. \\
+	RF-04 & Must   & 5 & Todo pedido necesita una forma de pago definida para poder cobrarse. \\
+	RF-05 & Must   & 8 & La cocina no puede preparar lo que no recibe. \\
+	RF-06 & Should & 5 & La asignación puede hacerse de forma manual, con más demora. \\
+	RF-07 & Should & 5 & Da confianza al cliente, pero el pedido se entrega sin ella. \\
+	RF-08 & Could  & 5 & El cliente puede preguntar por llamada o mensaje. \\
+	RF-09 & Must   & 8 & Se asume un negocio obligado a emitir factura electrónica. \\
+	RF-10 & Should & 3 & Evita preparar pedidos que el cliente ya no quiere. \\
+	RF-11 & Must   & 5 & Sin ella el menú solo se cambia con ayuda técnica. \\
+	RF-12 & Could  & 3 & Al inicio el propietario puede sumar las ventas a mano. \\
+	RC-01 & Must   & 5 & Una demora al pedir hace que el cliente abandone en hora pico. \\
+	RC-02 & Should & 3 & Una caída corta fuera de la hora pico es tolerable. \\
+	RC-03 & Should & 3 & Facilita el uso, pero no impide operar. \\
+	RC-04 & Must   & 3 & El sistema guarda datos de contacto y dirección de los clientes. \\
+	RC-05 & Should & 3 & Reduce el daño de un fallo y al inicio puede cubrirse con respaldo manual. \\
+	RC-06 & Should & 2 & Se espera que muchos clientes pidan desde el celular. \\
+	RC-07 & Won't  & 5 & El volumen inicial esperado es menor y se revisa si la demanda crece. \\
+	RC-08 & Should & 3 & Debe cumplirse, pero al inicio puede atenderse con un procedimiento manual. \\
+	\bottomrule
+\end{xltabular}
+\endgroup
+
+El esfuerzo total es de 92 puntos. Los \textit{Must} suman 52 (56,5\,\%), los \textit{Should} 27 (29,3\,\%), los \textit{Could} 8 (8,7\,\%) y los \textit{Won't} 5 (5,4\,\%). Los \textit{Must} quedan por debajo del límite de 60\,\% \cite{dsdm2014}.
 
 \section{Cuestionario Kano}
 \subsection{Diseño y participantes}
