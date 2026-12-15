@@ -96,7 +96,7 @@ El trabajo cubre el recorrido del pedido, desde la consulta del menú hasta la f
 
 \section{Marco conceptual}
 \subsection{Requisitos según ISO/IEC/IEEE 29148}
-La norma ISO/IEC/IEEE 29148:2018 define el proceso y el contenido de la ingeniería de requisitos \cite{iso29148}. Pide que cada requisito sea necesario, apropiado, no ambiguo, completo, singular, factible, verificable, correcto y conforme con la plantilla del proyecto. Por eso cada requisito de este trabajo se redacta en una sola oración con la forma ``El sistema debe\ldots'' y lleva un criterio de verificación. Los requisitos de calidad se agrupan según las características de ISO/IEC 25010:2023 \cite{iso25010}, que reemplazó la usabilidad por la capacidad de interacción.
+La norma ISO/IEC/IEEE 29148:2018 define el proceso y el contenido de la ingeniería de requisitos \cite{iso29148}. Pide que cada requisito sea necesario, apropiado, no ambiguo, completo, singular, factible, verificable, correcto y conforme con la plantilla del proyecto. Por eso cada requisito de este trabajo se redacta en una sola oración con la forma ``El sistema deberá\ldots'' y lleva un criterio de verificación. Los requisitos de calidad se agrupan según las características de ISO/IEC 25010:2023 \cite{iso25010}, que reemplazó la usabilidad por la capacidad de interacción.
 
 \subsection{Priorización MoSCoW}
 MoSCoW reparte los requisitos en cuatro categorías: \textit{Must} (sin él la versión no sirve), \textit{Should} (es importante, pero se puede operar sin él por un tiempo), \textit{Could} (es deseable) y \textit{Won't} (se acuerda dejarlo fuera de esta versión) \cite{dsdm2014}. El marco DSDM recomienda que los \textit{Must} no superen el 60\,\% del esfuerzo total, para dejar margen ante imprevistos \cite{dsdm2014}.
@@ -136,8 +136,33 @@ El coeficiente de Spearman mide cuánto se parecen dos órdenes de los mismos el
 donde $d_i$ es la diferencia entre los rangos del requisito $i$ en los dos órdenes y $n$ es el número de requisitos. Como MoSCoW tiene solo cuatro categorías para 20 requisitos, habrá muchos empates. En ese caso cada empatado recibe el rango promedio de las posiciones que ocupa y $\rho$ se calcula como la correlación de Pearson entre los rangos. El valor va de $-1$ (órdenes opuestos) a $+1$ (órdenes iguales) y $0$ indica que no hay relación. Como convención, un valor absoluto menor que 0,3 es una relación débil, entre 0,3 y 0,7 moderada y mayor que 0,7 fuerte.
 
 \section{Requisitos del sistema}
-\subsection{Requisitos funcionales (RF-01 a RF-12)}
-Los 12 requisitos funcionales del sistema de pedidos y entregas.
+\subsection{Requisitos funcionales}
+\begingroup\small
+\begin{xltabular}{\textwidth}{l Y Y}
+	\caption{Requisitos funcionales}\label{tab:rf}\\
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Criterio de verificación} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{ID} & \textbf{Requisito} & \textbf{Criterio de verificación} \\
+	\midrule
+	\endhead
+	RF-01 & El sistema deberá mostrar al cliente el menú con nombre, descripción, precio y disponibilidad de cada producto. & Inspección: el 100\,\% de los productos activos muestra los cuatro datos. \\
+	RF-02 & El sistema deberá permitir al cliente armar un pedido eligiendo productos, cantidades y observaciones. & Prueba: un pedido de tres productos queda registrado con el total correcto. \\
+	RF-03 & El sistema deberá registrar la dirección de entrega y calcular el costo de envío según la zona. & Prueba: en cada zona el costo calculado coincide con la tarifa definida. \\
+	RF-04 & El sistema deberá permitir al cliente elegir la forma de pago entre efectivo contra entrega y transferencia bancaria. & Prueba: cada pedido guarda una sola forma de pago. \\
+	RF-05 & El sistema deberá mostrar a la cocina los pedidos confirmados y permitirle cambiar su estado entre recibido, en preparación y listo. & Prueba: el estado guardado coincide con la última acción hecha en cocina. \\
+	RF-06 & El sistema deberá permitir al administrador asignar un repartidor a un pedido en estado listo. & Prueba: el pedido asignado muestra al repartidor y pasa a ``en camino''. \\
+	RF-07 & El sistema deberá notificar al cliente cada cambio de estado de su pedido por el canal de contacto que registró. & Prueba: un pedido que recorre cuatro estados genera cuatro notificaciones. \\
+	RF-08 & El sistema deberá permitir al cliente consultar el estado actual de su pedido con su código de pedido. & Prueba: un código válido muestra el estado vigente y uno inválido muestra un error. \\
+	RF-09 & El sistema deberá emitir la factura electrónica de cada pedido entregado y enviarla al correo del cliente. & Inspección: el 100\,\% de los pedidos entregados de la prueba tiene su factura. \\
+	RF-10 & El sistema deberá permitir al cliente cancelar su pedido mientras no esté en preparación. & Prueba: la cancelación se acepta en ``recibido'' y se rechaza en ``en preparación''. \\
+	RF-11 & El sistema deberá permitir al administrador crear, editar y desactivar productos del menú. & Prueba: un producto desactivado deja de aparecer en el menú del cliente. \\
+	RF-12 & El sistema deberá generar el reporte de ventas del día con el total vendido y el número de pedidos por forma de pago. & Prueba: el total del reporte coincide con la suma de los pedidos del día. \\
+	\bottomrule
+\end{xltabular}
+\endgroup
 
 \subsection{Requisitos de calidad cuantificados (RC-01 a RC-08)}
 Los 8 requisitos de calidad, cada uno con su métrica.
