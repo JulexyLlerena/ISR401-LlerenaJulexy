@@ -164,8 +164,29 @@ donde $d_i$ es la diferencia entre los rangos del requisito $i$ en los dos órde
 \end{xltabular}
 \endgroup
 
-\subsection{Requisitos de calidad cuantificados (RC-01 a RC-08)}
-Los 8 requisitos de calidad, cada uno con su métrica.
+\subsection{Requisitos de calidad cuantificados}
+\begingroup\small
+\begin{xltabular}{\textwidth}{l >{\raggedright\arraybackslash}p{2.6cm} Y Y}
+	\caption{Requisitos de calidad cuantificados (características según ISO/IEC 25010:2023 \cite{iso25010})}\label{tab:rc}\\
+	\toprule
+	\textbf{ID} & \textbf{Característica} & \textbf{Requisito} & \textbf{Verificación} \\
+	\midrule
+	\endfirsthead
+	\toprule
+	\textbf{ID} & \textbf{Característica} & \textbf{Requisito} & \textbf{Verificación} \\
+	\midrule
+	\endhead
+	RC-01 & Eficiencia de desempeño & El sistema deberá responder al registro de un pedido en no más de 2 s con 30 usuarios conectados a la vez. & Prueba de carga: percentil 95 $\le$ 2 s. \\
+	RC-02 & Fiabilidad (disponibilidad) & El sistema deberá estar disponible al menos el 99\,\% del horario de atención (11:00 a 22:00) de cada mes. & Registro de monitoreo: disponibilidad mensual $\ge$ 99\,\%. \\
+	RC-03 & Capacidad de interacción & Un cliente nuevo deberá completar un pedido sin ayuda en no más de 3 min. & Prueba de uso con 10 personas: al menos 9 lo logran. \\
+	RC-04 & Seguridad & El sistema deberá cifrar todas las comunicaciones entre el navegador y el servidor con TLS 1.2 o superior. & Análisis de configuración: 100\,\% de las conexiones con TLS $\ge$ 1.2. \\
+	RC-05 & Fiabilidad (recuperabilidad) & El sistema deberá restablecer el servicio en no más de 2 h a partir del último respaldo diario automático. & Simulacro de restauración: tiempo $\le$ 2 h. \\
+	RC-06 & Flexibilidad (adaptabilidad) & El sistema deberá funcionar en las dos últimas versiones estables de Chrome, Firefox y Edge, y en pantallas desde 360 px de ancho. & Prueba manual: 0 fallos en el recorrido de un pedido en cada navegador. \\
+	RC-07 & Eficiencia de desempeño (capacidad) & El sistema deberá procesar hasta 150 pedidos por hora sin superar 3 s de respuesta. & Prueba de carga: percentil 95 $\le$ 3 s con 150 pedidos por hora. \\
+	RC-08 & Seguridad (confidencialidad) & El sistema deberá atender la solicitud de eliminación de los datos personales de un cliente en no más de 15 días calendario, plazo definido para este proyecto, en línea con el derecho de eliminación que reconoce la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021}. & Revisión del registro: 100\,\% de las solicitudes de prueba resueltas en $\le$ 15 días. \\
+	\bottomrule
+\end{xltabular}
+\endgroup
 
 \section{Priorización MoSCoW}
 Categoría de cada requisito con su justificación y la comprobación de que Must no supera el 60 \% del esfuerzo.
