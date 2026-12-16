@@ -319,7 +319,44 @@ La Tabla~\ref{tab:votos} muestra los puntos de cada persona, el total por requis
 \section{Comparación de los tres órdenes}
 \label{sec:comparacion}
 \subsection{Coincidencias y discrepancias}
-Dónde coinciden y dónde se separan MoSCoW, Kano y la votación, con su explicación.
+La Tabla~\ref{tab:comparacion} junta los tres resultados. $R_M$ es el rango de MoSCoW y $R_V$ el rango de la votación, ambos con 1 como lo más prioritario y rango promedio en los empates. Kano solo cubre 8 de los 20 requisitos, por lo que el resto aparece con un guion. La tabla de rangos, diferencias y resultados utilizados para el cálculo se conserva en \texttt{correlacion\_spearman.csv}, dentro de la carpeta \texttt{datos}.
+
+\begin{table}[H]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\caption{MoSCoW, votación y Kano por requisito}
+	\label{tab:comparacion}
+	\begin{tabular}{l l c c c @{\hspace{1.2em}} l l c c c}
+		\toprule
+		\textbf{ID} & \textbf{MoSCoW} & $\boldsymbol{R_M}$ & $\boldsymbol{R_V}$ & \textbf{Kano} & \textbf{ID} & \textbf{MoSCoW} & $\boldsymbol{R_M}$ & $\boldsymbol{R_V}$ & \textbf{Kano} \\
+		\midrule
+	RF-01 & Must & 5 & 4 & O & RF-11 & Must & 5 & 12 & -- \\
+	RF-02 & Must & 5 & 1 & -- & RF-12 & Could & 18,5 & 18,5 & -- \\
+	RF-03 & Must & 5 & 2 & O & RC-01 & Must & 5 & 7 & -- \\
+	RF-04 & Must & 5 & 4 & A & RC-02 & Should & 13,5 & 7 & -- \\
+	RF-05 & Must & 5 & 4 & -- & RC-03 & Should & 13,5 & 14 & O \\
+	RF-06 & Should & 13,5 & 7 & -- & RC-04 & Must & 5 & 9 & -- \\
+	RF-07 & Should & 13,5 & 10,5 & O & RC-05 & Should & 13,5 & 16 & -- \\
+	RF-08 & Could & 18,5 & 17 & O & RC-06 & Should & 13,5 & 10,5 & -- \\
+	RF-09 & Must & 5 & 13 & A & RC-07 & Won't & 20 & 20 & -- \\
+	RF-10 & Should & 13,5 & 15 & O & RC-08 & Should & 13,5 & 18,5 & -- \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\textbf{Coincidencias.} MoSCoW y la votación coinciden en los extremos. Los requisitos más votados (RF-02, RF-03, RF-01, RF-04 y RF-05) son todos \textit{Must}, y el menos votado, RC-07, es el único \textit{Won't}. RF-08 y RF-12 (\textit{Could}) también quedan en los últimos lugares. Kano coincide en RF-01 y RF-03, que son \textit{Must}, muy votados y de categoría O.
+
+\textbf{Discrepancias.} Las más claras son estas:
+\begin{itemize}[noitemsep]
+	\item RF-09 (factura electrónica) es \textit{Must} pero quedó en el lugar 13 de la votación y Kano la clasifica como atractiva. Las personas no la reclaman, pero el negocio sí está obligado a emitirla, motivo con el que se asignó \textit{Must} y que un cliente no considera al votar.
+	\item RF-11 (administrar el menú) es \textit{Must} y quedó en el lugar 12. Esa función la usa el administrador y todas las personas que votaron son clientes.
+	\item RF-06 (asignar repartidor) y RC-02 (disponibilidad) son \textit{Should} y quedaron en el lugar 7, por encima de lo que sugiere su categoría.
+	\item RF-10 y RC-03 son \textit{Should}, y Kano los clasifica O con 5 de 6 respuestas, pero en la votación ocupan los lugares 15 y 14.
+	\item RF-04 (formas de pago) es \textit{Must}, pero Kano la clasifica como atractiva. Probablemente porque el pago en efectivo ya cubre la necesidad y la transferencia se ve como un extra.
+\end{itemize}
+
+\textbf{Alcance de los datos.} Los 6 participantes de Kano y los 3 votantes son clientes, y todos los de Kano piden comida a domicilio casi nunca. Nadie del negocio participó, así que los requisitos internos, como RF-05, RF-06, RF-11 y RF-12, los valoró gente que no los usa. Con tan pocas personas, un solo voto distinto puede cambiar un lugar en el orden.
 
 \subsection{Correlación de Spearman entre MoSCoW y votación}
 Valor del coeficiente entre MoSCoW y la votación, y qué indica.
