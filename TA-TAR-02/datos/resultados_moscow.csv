@@ -1,0 +1,21 @@
+﻿requisito,moscow,esfuerzo,porcentaje_esfuerzo,rango_moscow_promedio,justificacion
+RF-01,Must,5,5.434782608695652,5.0,Sin el menú el cliente no puede elegir qué pedir.
+RF-02,Must,8,8.695652173913043,5.0,Es la función central del negocio.
+RF-03,Must,5,5.434782608695652,5.0,Sin dirección ni costo de envío no hay entrega a domicilio.
+RF-04,Must,5,5.434782608695652,5.0,Todo pedido necesita una forma de pago definida para poder cobrarse.
+RF-05,Must,8,8.695652173913043,5.0,La cocina no puede preparar lo que no recibe.
+RF-06,Should,5,5.434782608695652,13.5,"La asignación puede hacerse de forma manual, con más demora."
+RF-07,Should,5,5.434782608695652,13.5,"Da confianza al cliente, pero el pedido se entrega sin ella."
+RF-08,Could,5,5.434782608695652,18.5,El cliente puede preguntar por llamada o mensaje.
+RF-09,Must,8,8.695652173913043,5.0,Se asume un negocio obligado a emitir factura electrónica.
+RF-10,Should,3,3.260869565217391,13.5,Evita preparar pedidos que el cliente ya no quiere.
+RF-11,Must,5,5.434782608695652,5.0,Sin ella el menú solo se cambia con ayuda técnica.
+RF-12,Could,3,3.260869565217391,18.5,Al inicio el propietario puede sumar las ventas a mano.
+RC-01,Must,5,5.434782608695652,5.0,Una demora al pedir hace que el cliente abandone en hora pico.
+RC-02,Should,3,3.260869565217391,13.5,Una caída corta fuera de la hora pico es tolerable.
+RC-03,Should,3,3.260869565217391,13.5,"Facilita el uso, pero no impide operar."
+RC-04,Must,3,3.260869565217391,5.0,El sistema guarda datos de contacto y dirección de los clientes.
+RC-05,Should,3,3.260869565217391,13.5,Reduce el daño de un fallo y al inicio puede cubrirse con respaldo manual.
+RC-06,Should,2,2.1739130434782608,13.5,Se espera que muchos clientes pidan desde el celular.
+RC-07,Won't,5,5.434782608695652,20.0,El volumen inicial esperado es menor y se revisa si la demanda crece.
+RC-08,Should,3,3.260869565217391,13.5,"Debe cumplirse, pero al inicio puede atenderse con un procedimiento manual."
