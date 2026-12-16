@@ -257,7 +257,32 @@ Cada pareja de respuestas se cruzó con la Tabla~\ref{tab:kano-eval} y se contó
 \end{table}
 
 \subsection{Clasificación de las 8 características}
-Categoría Kano que resulta para cada característica.
+La Tabla~\ref{tab:votos} muestra los puntos de cada persona, el total por requisito y su lugar en el orden, donde 1 es el más votado. Con 3 personas y 100 puntos cada una se reparten 300 puntos, un promedio de 15 por requisito. El orden lo encabezan RF-02 (25 puntos), RF-03 (22) y un empate en el cuarto lugar entre RF-01, RF-04 y RF-05 (19 cada uno). Al final quedan RF-12 y RC-08 (8 puntos cada uno) y, en último lugar, RC-07 (5). Los resultados completos, incluidos los puntos individuales, totales y rangos, se encuentran en \texttt{resultados\_votacion.csv}, dentro de la carpeta \texttt{datos}.
+
+\begin{table}[H]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\caption{Puntos por persona, total y orden de la votación ponderada}
+	\label{tab:votos}
+	\begin{tabular}{l c c c c c @{\hspace{1.2em}} l c c c c c}
+		\toprule
+		\textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} & \textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} \\
+		\midrule
+	RF-01 & 9 & 6 & 4 & 19 & 4 & RF-11 & 2 & 10 & 3 & 15 & 12 \\
+	RF-02 & 10 & 8 & 7 & 25 & 1 & RF-12 & 0 & 7 & 1 & 8 & 18,5 \\
+	RF-03 & 6 & 4 & 12 & 22 & 2 & RC-01 & 8 & 5 & 5 & 18 & 7 \\
+	RF-04 & 6 & 5 & 8 & 19 & 4 & RC-02 & 5 & 6 & 7 & 18 & 7 \\
+	RF-05 & 3 & 10 & 6 & 19 & 4 & RC-03 & 8 & 2 & 3 & 13 & 14 \\
+	RF-06 & 1 & 5 & 12 & 18 & 7 & RC-04 & 9 & 4 & 4 & 17 & 9 \\
+	RF-07 & 7 & 3 & 6 & 16 & 10,5 & RC-05 & 2 & 5 & 3 & 10 & 16 \\
+	RF-08 & 4 & 2 & 3 & 9 & 17 & RC-06 & 6 & 3 & 7 & 16 & 10,5 \\
+	RF-09 & 5 & 6 & 3 & 14 & 13 & RC-07 & 2 & 2 & 1 & 5 & 20 \\
+	RF-10 & 4 & 4 & 3 & 11 & 15 & RC-08 & 3 & 3 & 2 & 8 & 18,5 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
 
 \section{Votación ponderada}
 \subsection{Participantes y procedimiento}
