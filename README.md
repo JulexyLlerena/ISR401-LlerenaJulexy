@@ -11,6 +11,11 @@ Repositorio personal de Llerena Abril Angelina Julexy.
 | [`FORM-TL-01`](FORM-TL-01) | FORM-TL-01 | Taller de identificación y clasificación de tipos de requisitos |
 | [`TA-IND-01`](TA-IND-01) | TA-IND-01 | Actividad individual sobre tipos de requisitos |
 | [`EV-PRAC-02`](EV-PRAC-02) | EV-PRAC-02: Transcripción fiel (caso «El Progreso») | Enunciado de la Parte P con la transcripción fiel de la prueba escrita a mano |
+| [`TA-TAR-02`](TA-TAR-02) | TA-TAR-02: Priorización de requisitos con MoSCoW, Kano y votación ponderada | Informe de priorización con cálculos en Python y evidencias de los formularios |
+
+## TA-TAR-02: Priorización de requisitos con MoSCoW, Kano y votación ponderada
+
+`TA-TAR-02/main.tex` es el informe de la actividad, con la priorización de requisitos mediante MoSCoW, Kano y votación ponderada. Los datos, los resultados en CSV y el script `calculos.py` están en `TA-TAR-02/datos/`, y las preguntas de los formularios con el `MANIFIESTO.md` están en `TA-TAR-02/evidencias/`. El PDF compilado es `TA-TAR-02/main.pdf`. El detalle y la compilación están en [`TA-TAR-02/README.md`](TA-TAR-02/README.md).
 
 ## EV-PRAC-02: Transcripción fiel (caso «El Progreso»)
 
@@ -29,6 +34,7 @@ Informes individuales de evaluación de las exposiciones de GA-SUM-02 (EXP-1): u
 ```
 ISR401-LlerenaJulexy/
 ├── README.md
+├── TA-TAR-02/            informe de priorización de requisitos (ver TA-TAR-02/README.md)
 ├── EV-PRAC-02/           transcripción fiel de la prueba escrita a mano (ver EV-PRAC-02/README.md)
 ├── GA-EXP-02/            informes de evaluación de pares (BCCH, CES, FNR)
 ├── EV-PRAC-01/
