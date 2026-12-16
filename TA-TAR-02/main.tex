@@ -395,7 +395,24 @@ El criterio fue el siguiente. Entran todos los \textit{Must}. Un \textit{Should}
 \end{table}
 
 \subsection{Requisitos que quedan fuera y su justificación}
-Los requisitos que se dejan fuera y el motivo de cada uno.
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Requisitos que quedan fuera de la primera versión}
+	\label{tab:fuera}
+	\begin{tabularx}{\textwidth}{l l c Y}
+		\toprule
+		\textbf{ID} & \textbf{MoSCoW} & \textbf{Esf.} & \textbf{Motivo} \\
+		\midrule
+		RF-08 & Could  & 5 & Orden 17 en la votación y Kano O con solo 3 de 6 respuestas. El cliente puede consultar por llamada o mensaje. \\
+		RF-12 & Could  & 3 & Orden 18,5 en la votación. El propietario puede sumar las ventas a mano al inicio. \\
+		RC-05 & Should & 3 & Orden 16 en la votación y sin evaluación Kano. Al inicio el respaldo puede hacerse de forma manual. \\
+		RC-08 & Should & 3 & Orden 18,5 en la votación. Se atiende con un procedimiento manual y se retoma en la segunda versión. \\
+		RC-07 & Won't  & 5 & Último lugar en la votación. El volumen inicial de pedidos es menor. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
+
 
 \section*{Declaración de uso de inteligencia artificial}
 \addcontentsline{toc}{section}{Declaración de uso de inteligencia artificial}
