@@ -102,7 +102,7 @@ La norma ISO/IEC/IEEE 29148:2018 define el proceso y el contenido de la ingenier
 MoSCoW reparte los requisitos en cuatro categorías: \textit{Must} (sin él la versión no sirve), \textit{Should} (es importante, pero se puede operar sin él por un tiempo), \textit{Could} (es deseable) y \textit{Won't} (se acuerda dejarlo fuera de esta versión) \cite{dsdm2014}. El marco DSDM recomienda que los \textit{Must} no superen el 60\,\% del esfuerzo total, para dejar margen ante imprevistos \cite{dsdm2014}.
 
 \subsection{Modelo de Kano}
-El modelo de Kano clasifica una característica según cómo reaccionan las personas cuando está presente y cuando falta \cite{kano1984}. Para cada una se hace una pregunta funcional (¿cómo se sentiría si el sistema la tiene?) y una disfuncional (¿cómo se sentiría si no la tiene?), con cinco respuestas posibles. La pareja de respuestas se cruza en la Tabla~\ref{tab:kano-eval} y da una categoría: \textbf{A} atractiva, \textbf{O} unidimensional, \textbf{M} obligatoria, \textbf{I} indiferente, \textbf{R} inversa o \textbf{Q} cuestionable \cite{berger1993}. Cada característica se clasifica con la categoría más frecuente entre las respuestas. Si hay empate, se adopta el orden M, O, A, I.
+El modelo de Kano clasifica una característica según cómo reaccionan las personas cuando está presente y cuando falta \cite{kano1984}. Para cada una se hace una pregunta funcional (¿cómo se sentiría si el sistema la tiene?) y una disfuncional (¿cómo se sentiría si no la tiene?), con cinco respuestas posibles. La pareja de respuestas se cruza en la Tabla~\ref{tab:kano-eval} y da una categoría: \textbf{A} atractiva, \textbf{O} unidimensional, \textbf{M} obligatoria, \textbf{I} indiferente, \textbf{R} inversa o \textbf{Q} cuestionable \cite{berger1993}. Cada característica se clasifica con la categoría más frecuente entre las respuestas. Si hay empate, se adopta el orden M, O, A, I, R, Q.
 
 \begin{table}[H]
 	\centering
@@ -258,32 +258,9 @@ Cada pareja de respuestas se cruzó con la Tabla~\ref{tab:kano-eval} y se contó
 \end{table}
 
 \subsection{Clasificación de las 8 características}
-La Tabla~\ref{tab:votos} muestra los puntos de cada persona, el total por requisito y su lugar en el orden, donde 1 es el más votado. Con 3 personas y 100 puntos cada una se reparten 300 puntos, un promedio de 15 por requisito. El orden lo encabezan RF-02 (25 puntos), RF-03 (22) y un empate en el cuarto lugar entre RF-01, RF-04 y RF-05 (19 cada uno). Al final quedan RF-12 y RC-08 (8 puntos cada uno) y, en último lugar, RC-07 (5). Los resultados completos, incluidos los puntos individuales, totales y rangos, se encuentran en \texttt{resultados\_votacion.csv}, dentro de la carpeta \texttt{datos}.
+Según el conteo de la Tabla~\ref{tab:kano}, seis características son unidimensionales (F1, F2, F4, F5, F7 y F8) y dos son atractivas (F3 y F6). Ninguna resultó obligatoria ni indiferente. En F4 hubo empate entre A y O con 3 respuestas cada una, y se asignó O por el orden de desempate M, O, A, I, R, Q.
 
-\begin{table}[H]
-	\centering
-	\small
-	\setlength{\tabcolsep}{4pt}
-	\caption{Puntos por persona, total y orden de la votación ponderada}
-	\label{tab:votos}
-	\begin{tabular}{l c c c c c @{\hspace{1.2em}} l c c c c c}
-		\toprule
-		\textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} & \textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} \\
-		\midrule
-	RF-01 & 9 & 6 & 4 & 19 & 4 & RF-11 & 2 & 10 & 3 & 15 & 12 \\
-	RF-02 & 10 & 8 & 7 & 25 & 1 & RF-12 & 0 & 7 & 1 & 8 & 18,5 \\
-	RF-03 & 6 & 4 & 12 & 22 & 2 & RC-01 & 8 & 5 & 5 & 18 & 7 \\
-	RF-04 & 6 & 5 & 8 & 19 & 4 & RC-02 & 5 & 6 & 7 & 18 & 7 \\
-	RF-05 & 3 & 10 & 6 & 19 & 4 & RC-03 & 8 & 2 & 3 & 13 & 14 \\
-	RF-06 & 1 & 5 & 12 & 18 & 7 & RC-04 & 9 & 4 & 4 & 17 & 9 \\
-	RF-07 & 7 & 3 & 6 & 16 & 10,5 & RC-05 & 2 & 5 & 3 & 10 & 16 \\
-	RF-08 & 4 & 2 & 3 & 9 & 17 & RC-06 & 6 & 3 & 7 & 16 & 10,5 \\
-	RF-09 & 5 & 6 & 3 & 14 & 13 & RC-07 & 2 & 2 & 1 & 5 & 20 \\
-	RF-10 & 4 & 4 & 3 & 11 & 15 & RC-08 & 3 & 3 & 2 & 8 & 18,5 \\
-		\bottomrule
-	\end{tabular}
-\end{table}
-
+Las categorías más claras son las de F2, F7 y F8, con 5 de 6 respuestas en O. Esto indica que las personas valoran conocer el costo de envío, poder cancelar a tiempo y pedir sin ayuda, y que su ausencia les causaría molestia. El pago con transferencia (F3) y la factura al correo (F6) son atractivas, por lo que agradan si están presentes pero no se exigen.
 
 \section{Votación ponderada}
 \subsection{Participantes y procedimiento}
@@ -293,27 +270,27 @@ Votaron 3 personas, identificadas como P01, P02 y P03, todas clientes, el 15 de 
 La Tabla~\ref{tab:votos} muestra los puntos de cada persona, el total por requisito y su lugar en el orden, donde 1 es el más votado. Con 3 personas y 100 puntos cada una se reparten 300 puntos, un promedio de 15 por requisito. El orden lo encabezan RF-02 (25 puntos), RF-03 (22) y un empate en el cuarto lugar entre RF-01, RF-04 y RF-05 (19 cada uno). Al final quedan RF-12 y RC-08 (8 puntos cada uno) y, en último lugar, RC-07 (5). Los resultados completos, incluidos los puntos individuales, totales y rangos, se encuentran en \texttt{resultados\_votacion.csv}, dentro de la carpeta \texttt{datos}.
 
 \begin{table}[H]
-	\centering
-	\small
-	\setlength{\tabcolsep}{4pt}
-	\caption{Puntos por persona, total y orden de la votación ponderada}
-	\label{tab:votos}
-	\begin{tabular}{l c c c c c @{\hspace{1.2em}} l c c c c c}
-		\toprule
-		\textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} & \textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} \\
-		\midrule
-	RF-01 & 9 & 6 & 4 & 19 & 4 & RF-11 & 2 & 10 & 3 & 15 & 12 \\
-	RF-02 & 10 & 8 & 7 & 25 & 1 & RF-12 & 0 & 7 & 1 & 8 & 18,5 \\
-	RF-03 & 6 & 4 & 12 & 22 & 2 & RC-01 & 8 & 5 & 5 & 18 & 7 \\
-	RF-04 & 6 & 5 & 8 & 19 & 4 & RC-02 & 5 & 6 & 7 & 18 & 7 \\
-	RF-05 & 3 & 10 & 6 & 19 & 4 & RC-03 & 8 & 2 & 3 & 13 & 14 \\
-	RF-06 & 1 & 5 & 12 & 18 & 7 & RC-04 & 9 & 4 & 4 & 17 & 9 \\
-	RF-07 & 7 & 3 & 6 & 16 & 10,5 & RC-05 & 2 & 5 & 3 & 10 & 16 \\
-	RF-08 & 4 & 2 & 3 & 9 & 17 & RC-06 & 6 & 3 & 7 & 16 & 10,5 \\
-	RF-09 & 5 & 6 & 3 & 14 & 13 & RC-07 & 2 & 2 & 1 & 5 & 20 \\
-	RF-10 & 4 & 4 & 3 & 11 & 15 & RC-08 & 3 & 3 & 2 & 8 & 18,5 \\
-		\bottomrule
-	\end{tabular}
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption{Puntos por persona, total y orden de la votación ponderada}
+    \label{tab:votos}
+    \begin{tabular}{l c c c c c @{\hspace{1.2em}} l c c c c c}
+        \toprule
+        \textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} & \textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} \\
+        \midrule
+        RF-01 & 9 & 6 & 4 & 19 & 4 & RF-11 & 2 & 10 & 3 & 15 & 12 \\
+        RF-02 & 10 & 8 & 7 & 25 & 1 & RF-12 & 0 & 7 & 1 & 8 & 18,5 \\
+        RF-03 & 6 & 4 & 12 & 22 & 2 & RC-01 & 8 & 5 & 5 & 18 & 7 \\
+        RF-04 & 6 & 5 & 8 & 19 & 4 & RC-02 & 5 & 6 & 7 & 18 & 7 \\
+        RF-05 & 3 & 10 & 6 & 19 & 4 & RC-03 & 8 & 2 & 3 & 13 & 14 \\
+        RF-06 & 1 & 5 & 12 & 18 & 7 & RC-04 & 9 & 4 & 4 & 17 & 9 \\
+        RF-07 & 7 & 3 & 6 & 16 & 10,5 & RC-05 & 2 & 5 & 3 & 10 & 16 \\
+        RF-08 & 4 & 2 & 3 & 9 & 17 & RC-06 & 6 & 3 & 7 & 16 & 10,5 \\
+        RF-09 & 5 & 6 & 3 & 14 & 13 & RC-07 & 2 & 2 & 1 & 5 & 20 \\
+        RF-10 & 4 & 4 & 3 & 11 & 15 & RC-08 & 3 & 3 & 2 & 8 & 18,5 \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
 
@@ -360,11 +337,11 @@ La Tabla~\ref{tab:comparacion} junta los tres resultados. $R_M$ es el rango de M
 \textbf{Alcance de los datos.} Los 6 participantes de Kano y los 3 votantes son clientes, y todos los de Kano piden comida a domicilio casi nunca. Nadie del negocio participó, así que los requisitos internos, como RF-05, RF-06, RF-11 y RF-12, los valoró gente que no los usa. Con tan pocas personas, un solo voto distinto puede cambiar un lugar en el orden.
 
 \subsection{Correlación de Spearman entre MoSCoW y votación}
-Con los rangos de $R_M$ y $R_V$ de la Tabla~\ref{tab:comparacion} se obtuvo $\rho = 0{,}76$. Como MoSCoW tiene muchos empates, se calculó como la correlación de Pearson entre los rangos promedio, y la función \texttt{spearmanr} de la biblioteca scipy dio el mismo valor. La fórmula de la ecuación~\eqref{eq:spearman} daría 0,77 y no se usó, porque no contempla los empates. Según la convención de la Sección~\ref{sec:spearman}, la relación es fuerte: los dos órdenes se parecen bastante, aunque no son iguales, y las diferencias vienen sobre todo de RF-09, RF-11, RF-06 y RC-02. Por haber solo 3 votantes, el valor es provisional.
+Con los rangos de $R_M$ y $R_V$ de la Tabla~\ref{tab:comparacion} se obtuvo $\rho = 0{,}76$. Como MoSCoW tiene muchos empates, se calculó como la correlación de Pearson entre los rangos promedio. La fórmula de la ecuación~\eqref{eq:spearman} daría 0,77 y no se usó, porque no contempla los empates. Según la convención de la Sección~\ref{sec:spearman}, la relación es fuerte: los dos órdenes se parecen bastante, aunque no son iguales, y las diferencias vienen sobre todo de RF-09, RF-11, RF-06 y RC-02. Por haber solo 3 votantes, el valor es provisional. El archivo \texttt{calculos.py}, en la carpeta \texttt{datos}, reproduce la clasificación Kano, la votación y este coeficiente a partir de los archivos CSV.
 
 \section{Lista priorizada final}
 \subsection{Requisitos de la primera versión}
-El criterio fue el siguiente. Entran todos los \textit{Must}. Un \textit{Should} o un \textit{Could} entra si cumple al menos una de dos condiciones: estar en la mitad superior de la votación (rango 10,5 o mejor) o ser clasificado O por Kano con 5 de 6 respuestas. Los \textit{Won't} quedan fuera. La primera versión tiene 15 requisitos y 73 de los 92 puntos de esfuerzo (79,3\,\%).
+El criterio fue el siguiente. Entran todos los \textit{Must}. Un \textit{Should} o un \textit{Could} entra si cumple al menos una de tres condiciones: estar en la mitad superior de la votación (rango 10,5 o mejor), ser clasificado O por Kano con 5 de 6 respuestas o responder a una obligación legal. Los \textit{Won't} quedan fuera. La primera versión tiene 16 requisitos y 76 de los 92 puntos de esfuerzo (82,6\,\%).
 
 \begin{table}[H]
 	\centering
@@ -390,6 +367,7 @@ El criterio fue el siguiente. Entran todos los \textit{Must}. Un \textit{Should}
 		RC-02 & Should & 3 & Orden 7 en la votación. \\
 		RC-03 & Should & 3 & Kano O con 5 de 6 respuestas. \\
 		RC-06 & Should & 2 & Orden 10,5 en la votación. \\
+		RC-08 & Should & 3 & Obligación legal de protección de datos \cite{lopdp2021}, aunque la votación la deja en el lugar 18,5. \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
@@ -407,12 +385,10 @@ El criterio fue el siguiente. Entran todos los \textit{Must}. Un \textit{Should}
 		RF-08 & Could  & 5 & Orden 17 en la votación y Kano O con solo 3 de 6 respuestas. El cliente puede consultar por llamada o mensaje. \\
 		RF-12 & Could  & 3 & Orden 18,5 en la votación. El propietario puede sumar las ventas a mano al inicio. \\
 		RC-05 & Should & 3 & Orden 16 en la votación y sin evaluación Kano. Al inicio el respaldo puede hacerse de forma manual. \\
-		RC-08 & Should & 3 & Orden 18,5 en la votación. Se atiende con un procedimiento manual y se retoma en la segunda versión. \\
 		RC-07 & Won't  & 5 & Último lugar en la votación. El volumen inicial de pedidos es menor. \\
 		\bottomrule
 	\end{tabularx}
 \end{table}
-
 
 \section*{Declaración de uso de inteligencia artificial}
 \addcontentsline{toc}{section}{Declaración de uso de inteligencia artificial}
