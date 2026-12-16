@@ -364,7 +364,35 @@ Con los rangos de $R_M$ y $R_V$ de la Tabla~\ref{tab:comparacion} se obtuvo $\rh
 
 \section{Lista priorizada final}
 \subsection{Requisitos de la primera versión}
-Los requisitos que entran en la primera versión del sistema.
+El criterio fue el siguiente. Entran todos los \textit{Must}. Un \textit{Should} o un \textit{Could} entra si cumple al menos una de dos condiciones: estar en la mitad superior de la votación (rango 10,5 o mejor) o ser clasificado O por Kano con 5 de 6 respuestas. Los \textit{Won't} quedan fuera. La primera versión tiene 15 requisitos y 73 de los 92 puntos de esfuerzo (79,3\,\%).
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Requisitos de la primera versión}
+	\label{tab:v1}
+	\begin{tabularx}{\textwidth}{l l c Y}
+		\toprule
+		\textbf{ID} & \textbf{MoSCoW} & \textbf{Esf.} & \textbf{Respaldo en los datos} \\
+		\midrule
+		RF-01 & Must   & 5 & Orden 4 en la votación y Kano O. \\
+		RF-02 & Must   & 8 & Primer lugar en la votación. \\
+		RF-03 & Must   & 5 & Orden 2 en la votación y Kano O. \\
+		RF-04 & Must   & 5 & Orden 4 en la votación y Kano A. \\
+		RF-05 & Must   & 8 & Orden 4 en la votación. \\
+		RF-09 & Must   & 8 & Obligación tributaria del negocio, aunque la votación la deja en el lugar 13. \\
+		RF-11 & Must   & 5 & Sin ella el menú no se actualiza, aunque votaron solo clientes. \\
+		RC-01 & Must   & 5 & Orden 7 en la votación. \\
+		RC-04 & Must   & 3 & Orden 9 en la votación. \\
+		RF-06 & Should & 5 & Orden 7 en la votación. \\
+		RF-07 & Should & 5 & Orden 10,5 en la votación y Kano O. \\
+		RF-10 & Should & 3 & Kano O con 5 de 6 respuestas. \\
+		RC-02 & Should & 3 & Orden 7 en la votación. \\
+		RC-03 & Should & 3 & Kano O con 5 de 6 respuestas. \\
+		RC-06 & Should & 2 & Orden 10,5 en la votación. \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
 
 \subsection{Requisitos que quedan fuera y su justificación}
 Los requisitos que se dejan fuera y el motivo de cada uno.
