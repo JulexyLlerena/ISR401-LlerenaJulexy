@@ -128,6 +128,7 @@ El modelo de Kano clasifica una característica según cómo reaccionan las pers
 En la votación ponderada, también llamada votación acumulativa o prueba de los 100 puntos, cada participante reparte 100 puntos entre los requisitos según su importancia, y un requisito puede recibir cero \cite{berander2005}. Se suman los puntos de todas las personas y los requisitos se ordenan de mayor a menor total. Como el reparto es fijo, quien vota debe elegir qué es más importante en lugar de marcarlo todo como prioritario.
 
 \subsection{Correlación de rangos de Spearman}
+\label{sec:spearman}
 El coeficiente de Spearman mide cuánto se parecen dos órdenes de los mismos elementos \cite{spearman1904}. Sin empates se calcula con
 \begin{equation}
 	\rho = 1 - \frac{6\sum_{i=1}^{n} d_i^{2}}{n\,(n^{2}-1)},
@@ -359,7 +360,7 @@ La Tabla~\ref{tab:comparacion} junta los tres resultados. $R_M$ es el rango de M
 \textbf{Alcance de los datos.} Los 6 participantes de Kano y los 3 votantes son clientes, y todos los de Kano piden comida a domicilio casi nunca. Nadie del negocio participó, así que los requisitos internos, como RF-05, RF-06, RF-11 y RF-12, los valoró gente que no los usa. Con tan pocas personas, un solo voto distinto puede cambiar un lugar en el orden.
 
 \subsection{Correlación de Spearman entre MoSCoW y votación}
-Valor del coeficiente entre MoSCoW y la votación, y qué indica.
+Con los rangos de $R_M$ y $R_V$ de la Tabla~\ref{tab:comparacion} se obtuvo $\rho = 0{,}76$. Como MoSCoW tiene muchos empates, se calculó como la correlación de Pearson entre los rangos promedio, y la función \texttt{spearmanr} de la biblioteca scipy dio el mismo valor. La fórmula de la ecuación~\eqref{eq:spearman} daría 0,77 y no se usó, porque no contempla los empates. Según la convención de la Sección~\ref{sec:spearman}, la relación es fuerte: los dos órdenes se parecen bastante, aunque no son iguales, y las diferencias vienen sobre todo de RF-09, RF-11, RF-06 y RC-02. Por haber solo 3 votantes, el valor es provisional.
 
 \section{Lista priorizada final}
 \subsection{Requisitos de la primera versión}
