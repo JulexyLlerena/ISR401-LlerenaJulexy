@@ -157,8 +157,8 @@ donde $d_i$ es la diferencia entre los rangos del requisito $i$ en los dos órde
 	RF-06 & El sistema deberá permitir al administrador asignar un repartidor a un pedido en estado listo. & Prueba: el pedido asignado muestra al repartidor y pasa a ``en camino''. \\
 	RF-07 & El sistema deberá notificar al cliente cada cambio de estado de su pedido por el canal de contacto que registró. & Prueba: un pedido que recorre cuatro estados genera cuatro notificaciones. \\
 	RF-08 & El sistema deberá permitir al cliente consultar el estado actual de su pedido con su código de pedido. & Prueba: un código válido muestra el estado vigente y uno inválido muestra un error. \\
-	RF-09 & El sistema deberá emitir la factura electrónica de cada pedido entregado y enviarla al correo del cliente. & Inspección: el 100\,\% de los pedidos entregados de la prueba tiene su factura. \\
-	RF-10 & El sistema deberá permitir al cliente cancelar su pedido mientras no esté en preparación. & Prueba: la cancelación se acepta en ``recibido'' y se rechaza en ``en preparación''. \\
+	RF-09 & El sistema deberá emitir la factura electrónica de cada pedido que el administrador marque como entregado y enviarla al correo del cliente. & Inspección: el 100\,\% de los pedidos entregados de la prueba tiene su factura. \\
+	RF-10 & El sistema deberá permitir al cliente cancelar su pedido mientras esté en estado recibido. & Prueba: la cancelación se acepta en ``recibido'' y se rechaza en ``en preparación''. \\
 	RF-11 & El sistema deberá permitir al administrador crear, editar y desactivar productos del menú. & Prueba: un producto desactivado deja de aparecer en el menú del cliente. \\
 	RF-12 & El sistema deberá generar el reporte de ventas del día con el total vendido y el número de pedidos por forma de pago. & Prueba: el total del reporte coincide con la suma de los pedidos del día. \\
 	\bottomrule
@@ -179,12 +179,12 @@ donde $d_i$ es la diferencia entre los rangos del requisito $i$ en los dos órde
 	\endhead
 	RC-01 & Eficiencia de desempeño & El sistema deberá responder al registro de un pedido en no más de 2 s con 30 usuarios conectados a la vez. & Prueba de carga: percentil 95 $\le$ 2 s. \\
 	RC-02 & Fiabilidad (disponibilidad) & El sistema deberá estar disponible al menos el 99\,\% del horario de atención (11:00 a 22:00) de cada mes. & Registro de monitoreo: disponibilidad mensual $\ge$ 99\,\%. \\
-	RC-03 & Capacidad de interacción & Un cliente nuevo deberá completar un pedido sin ayuda en no más de 3 min. & Prueba de uso con 10 personas: al menos 9 lo logran. \\
+	RC-03 & Capacidad de interacción & El sistema deberá permitir que un cliente nuevo complete un pedido sin ayuda en no más de 3 min. & Prueba de uso con 10 personas: al menos 9 lo logran. \\
 	RC-04 & Seguridad & El sistema deberá cifrar todas las comunicaciones entre el navegador y el servidor con TLS 1.2 o superior. & Análisis de configuración: 100\,\% de las conexiones con TLS $\ge$ 1.2. \\
-	RC-05 & Fiabilidad (recuperabilidad) & El sistema deberá restablecer el servicio en no más de 2 h a partir del último respaldo diario automático. & Simulacro de restauración: tiempo $\le$ 2 h. \\
+	RC-05 & Fiabilidad (recuperabilidad) & El sistema deberá restablecer el servicio, con el último respaldo diario automático, en no más de 2 h desde que se detecta una falla. & Simulacro de restauración: tiempo $\le$ 2 h. \\
 	RC-06 & Flexibilidad (adaptabilidad) & El sistema deberá funcionar en las dos últimas versiones estables de Chrome, Firefox y Edge, y en pantallas desde 360 px de ancho. & Prueba manual: 0 fallos en el recorrido de un pedido en cada navegador. \\
 	RC-07 & Eficiencia de desempeño (capacidad) & El sistema deberá procesar hasta 150 pedidos por hora sin superar 3 s de respuesta. & Prueba de carga: percentil 95 $\le$ 3 s con 150 pedidos por hora. \\
-	RC-08 & Seguridad (confidencialidad) & El sistema deberá atender la solicitud de eliminación de los datos personales de un cliente en no más de 15 días calendario, plazo definido para este proyecto, en línea con el derecho de eliminación que reconoce la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021}. & Revisión del registro: 100\,\% de las solicitudes de prueba resueltas en $\le$ 15 días. \\
+	RC-08 & Seguridad (confidencialidad) & El sistema deberá atender la solicitud de eliminación de los datos personales de un cliente en no más de 15 días calendario desde su recepción, plazo que fija para el derecho de eliminación la Ley Orgánica de Protección de Datos Personales \cite{lopdp2021}. & Revisión del registro: 100\,\% de las solicitudes de prueba resueltas en $\le$ 15 días. \\
 	\bottomrule
 \end{xltabular}
 \endgroup
@@ -393,6 +393,7 @@ El criterio fue el siguiente. Entran todos los \textit{Must}. Un \textit{Should}
 \section*{Declaración de uso de inteligencia artificial}
 \addcontentsline{toc}{section}{Declaración de uso de inteligencia artificial}
 Para realizar esta actividad, se utilizaron Claude Sonnet 5.5, de Anthropic, y ChatGPT GPT-6, de OpenAI, como herramientas de apoyo para mejorar la redacción, revisar posibles errores, resolver dudas y corregir problemas relacionados con el código LaTeX. Las recomendaciones proporcionadas fueron revisadas y contrastadas antes de aplicarlas, realizando los ajustes necesarios en el documento.
+
 % Referencias
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
