@@ -230,10 +230,31 @@ El esfuerzo total es de 92 puntos. Los \textit{Must} suman 52 (56,5\,\%), los \t
 
 \section{Cuestionario Kano}
 \subsection{Diseño y participantes}
-Las 8 características evaluadas y las personas que respondieron.
+Se evaluaron 8 características, cada una ligada a un requisito del sistema (Tabla~\ref{tab:kano}). Cada característica se preguntó en forma funcional y disfuncional, con las cinco opciones de la Tabla~\ref{tab:kano-eval}. El cuestionario se aplicó con un formulario de Google Forms, entre el 14 y el 15 de diciembre de 2026. Las preguntas están en el archivo \texttt{encuesta\_Kano.pdf} de la carpeta \texttt{evidencias} y las respuestas originales en \texttt{respuestas\_Kano.csv}, dentro de la carpeta \texttt{datos}. Respondieron 6 personas, identificadas solo con un código de P01 a P06. Todas son clientes y todas indicaron que piden comida a domicilio casi nunca, lo que limita lo que se puede concluir y se retoma en la Sección~\ref{sec:comparacion}.
 
 \subsection{Tabulación de respuestas}
-Conteo de respuestas por característica.
+Cada pareja de respuestas se cruzó con la Tabla~\ref{tab:kano-eval} y se contó cuántas caen en cada categoría (Tabla~\ref{tab:kano}). Las respuestas originales se conservan en \texttt{respuestas\_Kano.csv} y los resultados de la clasificación y el conteo por característica se encuentran en \texttt{resultados\_kano.csv}, ambos dentro de la carpeta \texttt{datos}.
+
+\begin{table}[H]
+	\centering
+	\small
+	\caption{Respuestas Kano por característica (6 personas) y categoría resultante}
+	\label{tab:kano}
+	\begin{tabularx}{\textwidth}{l l Y c c c c c c c}
+		\toprule
+		\textbf{F} & \textbf{Req.} & \textbf{Característica} & \textbf{A} & \textbf{O} & \textbf{M} & \textbf{I} & \textbf{R} & \textbf{Q} & \textbf{Cat.} \\
+		\midrule
+	F1 & RF-01 & Aviso de platos agotados & 1 & 3 & 1 & 0 & 0 & 1 & \textbf{O} \\
+	F2 & RF-03 & Costo de envío antes de confirmar & 0 & 5 & 1 & 0 & 0 & 0 & \textbf{O} \\
+	F3 & RF-04 & Pago con transferencia además de efectivo & 3 & 1 & 0 & 2 & 0 & 0 & \textbf{A} \\
+	F4 & RF-07 & Avisos de cambio de estado & 3 & 3 & 0 & 0 & 0 & 0 & \textbf{O} \\
+	F5 & RF-08 & Consulta del estado con un código & 1 & 3 & 1 & 1 & 0 & 0 & \textbf{O} \\
+	F6 & RF-09 & Factura al correo electrónico & 3 & 0 & 0 & 2 & 1 & 0 & \textbf{A} \\
+	F7 & RF-10 & Cancelación antes de la preparación & 0 & 5 & 0 & 0 & 0 & 1 & \textbf{O} \\
+	F8 & RC-03 & Pedido sin ayuda en menos de 3 min & 1 & 5 & 0 & 0 & 0 & 0 & \textbf{O} \\
+		\bottomrule
+	\end{tabularx}
+\end{table}
 
 \subsection{Clasificación de las 8 características}
 Categoría Kano que resulta para cada característica.
@@ -246,6 +267,7 @@ Quiénes votaron y cómo se hizo el reparto de puntos.
 Puntos totales por requisito y el orden que sale.
 
 \section{Comparación de los tres órdenes}
+\label{sec:comparacion}
 \subsection{Coincidencias y discrepancias}
 Dónde coinciden y dónde se separan MoSCoW, Kano y la votación, con su explicación.
 
