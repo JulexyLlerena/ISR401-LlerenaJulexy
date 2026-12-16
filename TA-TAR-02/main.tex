@@ -286,10 +286,35 @@ La Tabla~\ref{tab:votos} muestra los puntos de cada persona, el total por requis
 
 \section{Votación ponderada}
 \subsection{Participantes y procedimiento}
-Quiénes votaron y cómo se hizo el reparto de puntos.
+Votaron 3 personas, identificadas como P01, P02 y P03, todas clientes, el 15 de diciembre de 2026. Cada una repartió 100 puntos enteros entre los 20 requisitos, presentados en lenguaje sencillo y numerados de R01 a R20 en el mismo orden que RF-01 a RF-12 y RC-01 a RC-08. Las preguntas están en \texttt{encuesta\_Votacion\_Ponderada.pdf}, dentro de la carpeta \texttt{evidencias}, y las respuestas originales en \texttt{respuestas\_Votacion\_Ponderada.csv}, dentro de la carpeta \texttt{datos}. Se comprobó que cada participante distribuyera 100 puntos antes de incluir sus respuestas. Se sumaron los puntos de las tres personas y los requisitos se ordenaron de mayor a menor total, con rango promedio en los empates.
 
 \subsection{Resultados y orden resultante}
-Puntos totales por requisito y el orden que sale.
+La Tabla~\ref{tab:votos} muestra los puntos de cada persona, el total por requisito y su lugar en el orden, donde 1 es el más votado. Con 3 personas y 100 puntos cada una se reparten 300 puntos, un promedio de 15 por requisito. El orden lo encabezan RF-02 (25 puntos), RF-03 (22) y un empate en el cuarto lugar entre RF-01, RF-04 y RF-05 (19 cada uno). Al final quedan RF-12 y RC-08 (8 puntos cada uno) y, en último lugar, RC-07 (5). Los resultados completos, incluidos los puntos individuales, totales y rangos, se encuentran en \texttt{resultados\_votacion.csv}, dentro de la carpeta \texttt{datos}.
+
+\begin{table}[H]
+	\centering
+	\small
+	\setlength{\tabcolsep}{4pt}
+	\caption{Puntos por persona, total y orden de la votación ponderada}
+	\label{tab:votos}
+	\begin{tabular}{l c c c c c @{\hspace{1.2em}} l c c c c c}
+		\toprule
+		\textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} & \textbf{ID} & \textbf{P01} & \textbf{P02} & \textbf{P03} & \textbf{Total} & \textbf{Orden} \\
+		\midrule
+	RF-01 & 9 & 6 & 4 & 19 & 4 & RF-11 & 2 & 10 & 3 & 15 & 12 \\
+	RF-02 & 10 & 8 & 7 & 25 & 1 & RF-12 & 0 & 7 & 1 & 8 & 18,5 \\
+	RF-03 & 6 & 4 & 12 & 22 & 2 & RC-01 & 8 & 5 & 5 & 18 & 7 \\
+	RF-04 & 6 & 5 & 8 & 19 & 4 & RC-02 & 5 & 6 & 7 & 18 & 7 \\
+	RF-05 & 3 & 10 & 6 & 19 & 4 & RC-03 & 8 & 2 & 3 & 13 & 14 \\
+	RF-06 & 1 & 5 & 12 & 18 & 7 & RC-04 & 9 & 4 & 4 & 17 & 9 \\
+	RF-07 & 7 & 3 & 6 & 16 & 10,5 & RC-05 & 2 & 5 & 3 & 10 & 16 \\
+	RF-08 & 4 & 2 & 3 & 9 & 17 & RC-06 & 6 & 3 & 7 & 16 & 10,5 \\
+	RF-09 & 5 & 6 & 3 & 14 & 13 & RC-07 & 2 & 2 & 1 & 5 & 20 \\
+	RF-10 & 4 & 4 & 3 & 11 & 15 & RC-08 & 3 & 3 & 2 & 8 & 18,5 \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
 
 \section{Comparación de los tres órdenes}
 \label{sec:comparacion}
